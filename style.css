@@ -4865,3 +4865,197 @@ html {
 @media(max-width:768px) { .hero.sheet-open .social-rail {display:none !important;} }
 
 @media(max-width:768px) { .hero.phone-cinema-active .social-rail {display:none !important;} }
+
+/* ===============================================================
+   PHONE PROJECTS SPREAD: height-aware so the three polaroids stack
+   without covering each other's captions on short phones, and the
+   heading no longer collides with its tagline.
+   =============================================================== */
+@media (max-width: 768px) {
+    .projects-view {
+        --pj-top: 150px;
+        --cw: min(58vw, calc((100dvh - var(--pj-top) - 24px) / 3.05));
+    }
+
+    .projects-head { top: 78px; max-width: 88vw; }
+    .projects-heading { font-size: 1.4rem; line-height: 1.15; margin: 0 0 10px; }
+    .projects-subheading { margin: 0; line-height: 1.3; }
+
+    .card-krishi { top: var(--pj-top); left: 5%;  width: var(--cw); }
+    .card-nyay   { top: calc(var(--pj-top) + var(--cw) * 0.94); right: 5%; left: auto; width: var(--cw); }
+    .card-bio    { top: calc(var(--pj-top) + var(--cw) * 1.88); left: 9%; width: var(--cw); }
+
+    .proj-name { font-size: clamp(.95rem, calc(var(--cw) * .1), 1.25rem); }
+    .proj-line { font-size: clamp(.42rem, calc(var(--cw) * .032), .55rem); }
+}
+
+/* ===============================================================
+   PHONE PROJECTS: tap a polaroid and it flips over to tell the
+   story. Built for thumbs, not shrunk from the laptop scene.
+   =============================================================== */
+@media (max-width: 768px) {
+    .proj-card {
+        perspective: 800px;
+        transition: transform .55s cubic-bezier(.3, 1.4, .5, 1);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .proj-card .proj-frame {
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        transition: transform .6s cubic-bezier(.4, .1, .2, 1);
+    }
+    .proj-card.flipped { transform: rotate(0deg) scale(1.05); z-index: 30 !important; }
+    .proj-card.flipped .proj-frame { transform: rotateY(180deg); }
+    .proj-back {
+        position: absolute;
+        inset: 0;
+        background: #fdfaf3;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, .6);
+        padding: calc(var(--cw) * .07);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: calc(var(--cw) * .03);
+        text-align: left;
+        transform: rotateY(180deg);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        transition: transform .6s cubic-bezier(.4, .1, .2, 1);
+        background-image: repeating-linear-gradient(transparent 0 15px, rgba(91, 33, 182, .07) 15px 16px);
+    }
+    .proj-card.flipped .proj-back { transform: rotateY(360deg); }
+    .pb-kicker {
+        font-family: 'Oswald', sans-serif; font-size: clamp(.4rem, calc(var(--cw) * .034), .6rem);
+        letter-spacing: 1.6px; text-transform: uppercase; color: #8b6f2f;
+    }
+    .pb-title {
+        font-family: 'Caveat', cursive; font-weight: 700; margin: 0;
+        font-size: clamp(.95rem, calc(var(--cw) * .098), 1.35rem); line-height: 1; color: #5b21b6;
+    }
+    .pb-body {
+        font-family: 'Oswald', sans-serif; margin: 0; color: #3d3320;
+        font-size: clamp(.45rem, calc(var(--cw) * .04), .68rem); line-height: 1.35; letter-spacing: .2px;
+    }
+    .pb-tag {
+        align-self: flex-start; background: #b39df5; color: #14101f; transform: rotate(-2deg);
+        font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase;
+        font-size: clamp(.38rem, calc(var(--cw) * .032), .56rem); letter-spacing: .8px; padding: 2px 6px;
+    }
+    .pb-hint {
+        font-family: 'Caveat', cursive; font-size: clamp(.7rem, calc(var(--cw) * .07), .95rem); color: #8a7fa8; margin-top: auto;
+    }
+    .proj-hint {
+        position: absolute; right: -8px; top: 40%; z-index: 5;
+        font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.15rem;
+        color: #14101f; background: #b39df5; padding: 2px 10px 0; border-radius: 12px;
+        transform: rotate(7deg); pointer-events: none;
+        animation: hintWiggle 1.6s ease-in-out infinite;
+    }
+    .proj-hint::after {
+        content: ""; position: absolute; left: 10px; bottom: -6px;
+        border: 6px solid transparent; border-top-color: #b39df5; border-bottom: 0;
+    }
+    .flip-used .proj-hint { display: none; }
+    @keyframes hintWiggle {
+        0%, 100% { transform: rotate(7deg) translateY(0); }
+        50% { transform: rotate(-4deg) translateY(-5px); }
+    }
+}
+
+/* Phone: the plane glides from its hero spot to the start of the About trail
+   instead of snapping sideways when the About view switches on. */
+@media (max-width: 768px) {
+    .plane-path {
+        transition: left .7s cubic-bezier(.4, .1, .2, 1), top .7s cubic-bezier(.4, .1, .2, 1),
+                    width .7s cubic-bezier(.4, .1, .2, 1), height .7s cubic-bezier(.4, .1, .2, 1);
+    }
+}
+
+/* Phone: a guide that points at the paper ball, which opens Achievements. */
+.ball-hint { display: none; }
+@media (max-width: 768px) {
+    .ball-hint {
+        display: block; position: fixed; z-index: 60; pointer-events: none;
+        opacity: 0; transition: opacity .35s ease;
+        animation: ballHintBob 1.8s ease-in-out infinite;
+    }
+    .ball-hint.show { opacity: 1; }
+    .ball-hint span {
+        display: inline-block; font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.25rem;
+        color: #14101f; background: #b39df5; padding: 2px 11px 0; border-radius: 12px; transform: rotate(-5deg);
+    }
+    .ball-hint svg { display: block; width: 54px; height: 36px; margin: -2px 0 0 78px; }
+    @keyframes ballHintBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+}
+
+/* ===============================================================
+   PHONE ABOUT: its own story page, written for a thumb scroll.
+   Read top to bottom in the order it happened (the laptop route runs
+   bottom to top, which read upside down on a phone). Big outlined
+   numerals on a dashed rail, large readable type, rows that pop in.
+   The laptop timeline, trail and plane are hidden on phone only.
+   =============================================================== */
+.about-phone { display: none; }
+@media (max-width: 768px) {
+    .hero.about-view .journey-stamp { visibility: hidden !important; }
+    .about-phone {
+        display: block; position: absolute; left: 5%; right: 5%; top: 9%; z-index: 9;
+        pointer-events: none; opacity: 0; visibility: hidden;
+        transition: opacity .4s ease;
+    }
+    .hero.about-view .about-phone { visibility: visible; opacity: var(--ap-o, 1); }
+    .ap-title {
+        font-family: 'Caveat', cursive; font-weight: 700; font-size: 2.2rem; line-height: 1;
+        color: #b39df5; margin: 0 0 6px 4px; transform: rotate(-3deg); transform-origin: left center;
+    }
+    .ap-stage { position: relative; display: flex; flex-direction: column; gap: 4.2vh; padding: 8px 0 8vh; }
+    .ap-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 0; }
+    .ap-path .ap-dash { fill: none; stroke: #ffffff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 11 11 10 16 11; vector-effect: non-scaling-stroke; }
+    .ap-plane { position: absolute; left: 0; top: 0; width: 34px; height: 34px; z-index: 5; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); opacity: 0; transition: opacity .3s; }
+    .hero.about-view .ap-plane { opacity: 1; }
+    .ap-plane img { width: 100%; height: 100%; display: block; }
+    .ap-card {
+        position: relative; z-index: 2; width: 66%; padding: 11px 13px 12px; color: #1a1426; text-align: left;
+        opacity: 0; transform: translateY(26px) scale(.9) rotate(0deg);
+        transition: opacity .5s ease var(--d, 0s), transform .7s cubic-bezier(.3, 1.4, .5, 1) var(--d, 0s);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, .45);
+    }
+    .ap-l { align-self: flex-start; --rot: -3deg; }
+    .ap-r { align-self: flex-end; --rot: 2.5deg; }
+    .hero.about-view .ap-card { opacity: 1; transform: rotate(var(--rot)); }
+    .ap-h { font-family: 'Anton', 'Oswald', sans-serif; font-weight: 400; letter-spacing: .6px; margin: 0 0 4px; font-size: 1.02rem; line-height: 1.1; text-transform: uppercase; }
+    .ap-p { font-family: 'Oswald', sans-serif; font-weight: 400; margin: 0; letter-spacing: .2px; font-size: .8rem; line-height: 1.38; }
+    .ap-p b { font-weight: 700; background: rgba(179, 157, 245, .45); padding: 0 3px; border-radius: 2px; }
+    .ap-paper { background: #efe3cc; border-radius: 2px 6px 3px 8px; --rot: -2.5deg; }
+    .ap-paper::before { content: ""; position: absolute; top: -9px; left: 38%; width: 64px; height: 18px; background: rgba(179, 157, 245, .7); transform: rotate(-4deg); }
+    .ap-sticky { background: #c9b6ff; border-radius: 2px; --rot: 3deg; box-shadow: 6px 10px 18px rgba(0,0,0,.45); }
+    .ap-sticky::after { content: ""; position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; background: linear-gradient(135deg, rgba(0,0,0,.18) 50%, transparent 50%); }
+    .ap-ticket { background: #f3ead8; border-radius: 6px; --rot: -2deg;
+        -webkit-mask: radial-gradient(circle 8px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+        mask: radial-gradient(circle 8px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+        box-shadow: none; filter: drop-shadow(0 8px 10px rgba(0,0,0,.5)); }
+    .ap-ticket .ap-h { border-bottom: 2px dashed rgba(26, 20, 38, .4); padding-bottom: 4px; }
+    .ap-polaroid { background: #faf7f0; padding: 11px 13px 20px; border-radius: 2px; --rot: 3deg; }
+    .ap-polaroid::before { content: ""; position: absolute; top: -8px; right: 14px; width: 54px; height: 16px; background: rgba(179, 157, 245, .7); transform: rotate(5deg); }
+    .ap-finale { background: #b39df5; border-radius: 4px 12px 4px 12px; --rot: -2deg; width: 70%; }
+    .ap-finale .ap-p b { background: rgba(255, 255, 255, .55); }
+}
+@media (max-width: 768px) and (max-height: 700px) {
+    .about-phone { top: 7%; }
+    .ap-title { font-size: 1.7rem; }
+    .ap-stage { gap: 3vh; }
+    .ap-card { padding: 8px 11px 9px; }
+    .ap-h { font-size: .9rem; }
+    .ap-p { font-size: .72rem; line-height: 1.3; }
+}
+
+/* Phone fall: the same purple rock world as the laptop scene, as a portrait camera descent. */
+.phone-fall-scene { display: none; }
+@media (max-width: 768px) {
+    .phone-fall-scene { display: block; position: fixed; inset: 0; z-index: 998; overflow: hidden; background: #07040d; pointer-events: none; opacity: 0; }
+    .pfs-deep { position: absolute; inset: -6% 0; background: url("assets/rock-depth-continuation.png") center / cover no-repeat; opacity: .95; }
+    .pfs-rocks { position: absolute; left: -20%; top: -2%; width: 150%; aspect-ratio: 1600 / 898; background: url("assets/rock-stack-lit.png") center / contain no-repeat; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .6)); }
+    .pfs-haze { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(5, 3, 10, .75) 100%); }
+}
+
