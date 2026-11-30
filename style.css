@@ -5103,3 +5103,25 @@ html {
     .ap-card:nth-of-type(odd)::after { }
 }
 
+/* Phone caterpillar: an inching purple caterpillar along the bottom edge after the first scroll. JS drives each step: tail catches up as the middle humps, then the head reaches forward. */
+.cat-lane { display: none; }
+@media (max-width: 768px) {
+    .cat-lane { display: block; position: fixed; left: 0; right: 0; bottom: 3px; height: 130px; z-index: 40; pointer-events: none; overflow: hidden;
+        opacity: 0; transition: opacity .8s ease; }
+    .cat-lane.show { opacity: 1; }
+    .hero.phone-cinema-active ~ .cat-lane, body:has(.phone-cinema-active) .cat-lane, body:has(.hero.sheet-open) .cat-lane { opacity: 0; }
+    .cat-body { position: absolute; inset: 0; transition: opacity .3s ease; }
+    .cat-seg { position: absolute; left: 0; bottom: 0; width: 17px; height: 15px; border-radius: 48% 48% 44% 44% / 55% 55% 45% 45%; will-change: transform;
+        background:
+            linear-gradient(90deg, rgba(36, 18, 84, .42) 0, rgba(36, 18, 84, 0) 24%, rgba(255, 255, 255, 0) 70%, rgba(36, 18, 84, .3) 100%),
+            linear-gradient(180deg, rgba(255, 255, 255, .28) 0, rgba(255, 255, 255, 0) 38%, rgba(36, 18, 84, .28) 100%),
+            #7b5bd8; }
+    .cat-seg:nth-child(even) { background-color: #8767e0; }
+    .cat-seg:nth-child(3n) { background-color: #7050cf; }
+    .cat-leg { position: absolute; bottom: -3px; left: 3px; width: 2px; height: 4px; background: #4b2f93; border-radius: 1px; }
+    .cat-leg.b { left: auto; right: 3px; }
+    .cat-head { position: absolute; left: 0; bottom: 0; width: 20px; height: 17px; will-change: transform; }
+    .cat-lane.cat-wig .cat-leg { animation: catWig .16s ease-in-out infinite alternate; }
+    @keyframes catWig { from { transform: scaleY(.6) rotate(-14deg); } to { transform: scaleY(1.6) rotate(14deg); } }
+    .cat-head svg { width: 100%; height: 100%; display: block; overflow: visible; }
+}
