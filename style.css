@@ -5000,14 +5000,14 @@ html {
 @media (max-width: 768px) {
     .hero.about-view .journey-stamp { visibility: hidden !important; }
     .about-phone {
-        display: block; position: absolute; left: 5%; right: 5%; top: 9%; z-index: 9;
+        display: block; position: absolute; left: 5%; right: 5%; top: 7%; z-index: 9;
         pointer-events: none; opacity: 0; visibility: hidden;
         transition: opacity .4s ease;
     }
     .hero.about-view .about-phone { visibility: visible; opacity: var(--ap-o, 1); }
     .ap-title {
         font-family: 'Caveat', cursive; font-weight: 700; font-size: 2.2rem; line-height: 1;
-        color: #b39df5; margin: 0 0 6px 4px; transform: rotate(-3deg); transform-origin: left center;
+        color: #b39df5; margin: 0 0 34px 4px; transform: rotate(-3deg); transform-origin: left center;
     }
     .ap-stage { position: relative; display: flex; flex-direction: column; gap: 4.2vh; padding: 8px 0 8vh; }
     .ap-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 0; }
@@ -5023,7 +5023,15 @@ html {
     }
     .ap-l { align-self: flex-start; --rot: -3deg; }
     .ap-r { align-self: flex-end; --rot: 2.5deg; }
-    .hero.about-view .ap-card { opacity: 1; transform: rotate(var(--rot)); }
+    .hero.about-view .ap-card { opacity: 1; transform: rotate(calc(var(--rot) + var(--bend, 0deg))); }
+    .hero.about-view .ap-card.sc-live { transition: opacity .5s ease; }
+    .sc-lane { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 6; pointer-events: none; }
+    .sc-ramps { display: none !important; position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; z-index: 6; pointer-events: none; }
+    .sc-ramp { fill: none; stroke: #d8cdfd; stroke-width: 16; stroke-linecap: butt; }
+    .sc-ramp-hi { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 4; stroke-linecap: butt; }
+    .sc-ramp-sh { fill: none; stroke: rgba(0, 0, 0, .45); stroke-width: 18; stroke-linecap: butt; transform: translate(3px, 5px); filter: blur(3px); }
+    .sc-fall { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 7; pointer-events: none; }
+    .ap-card.sc-live { z-index: 5; }
     .ap-h { font-family: 'Anton', 'Oswald', sans-serif; font-weight: 400; letter-spacing: .6px; margin: 0 0 4px; font-size: 1.02rem; line-height: 1.1; text-transform: uppercase; }
     .ap-p { font-family: 'Oswald', sans-serif; font-weight: 400; margin: 0; letter-spacing: .2px; font-size: .8rem; line-height: 1.38; }
     .ap-p b { font-weight: 700; background: rgba(179, 157, 245, .45); padding: 0 3px; border-radius: 2px; }
@@ -5043,7 +5051,7 @@ html {
 }
 @media (max-width: 768px) and (max-height: 700px) {
     .about-phone { top: 7%; }
-    .ap-title { font-size: 1.7rem; }
+    .ap-title { font-size: 1.7rem; margin-bottom: 22px; }
     .ap-stage { gap: 3vh; }
     .ap-card { padding: 8px 11px 9px; }
     .ap-h { font-size: .9rem; }
@@ -5084,7 +5092,7 @@ html {
 
 /* About story v7: the page's own background after the tear stays as is; scraps sit on top. */
 @media (max-width: 768px) {
-    .ap-stage { gap: 3.6vh; }
+    .ap-stage { gap: 3vh; }
     .ap-card { box-shadow: 0 12px 24px rgba(0, 0, 0, .55); }
     .ap-l { margin-left: -1%; --rot: -4.5deg; }
     .ap-r { margin-right: -1%; --rot: 4deg; }
@@ -5111,13 +5119,12 @@ html {
     .cat-lane.show { opacity: 1; }
     .hero.phone-cinema-active ~ .cat-lane, body:has(.phone-cinema-active) .cat-lane, body:has(.hero.sheet-open) .cat-lane { opacity: 0; }
     .cat-body { position: absolute; inset: 0; transition: opacity .3s ease; }
-    .cat-seg { position: absolute; left: 0; bottom: 0; width: 17px; height: 15px; border-radius: 48% 48% 44% 44% / 55% 55% 45% 45%; will-change: transform;
-        background:
-            linear-gradient(90deg, rgba(36, 18, 84, .42) 0, rgba(36, 18, 84, 0) 24%, rgba(255, 255, 255, 0) 70%, rgba(36, 18, 84, .3) 100%),
-            linear-gradient(180deg, rgba(255, 255, 255, .28) 0, rgba(255, 255, 255, 0) 38%, rgba(36, 18, 84, .28) 100%),
-            #7b5bd8; }
-    .cat-seg:nth-child(even) { background-color: #8767e0; }
-    .cat-seg:nth-child(3n) { background-color: #7050cf; }
+    .cat-seg { position: absolute; left: 0; bottom: 0; width: 17px; height: 15px; will-change: transform; }
+    .cat-seg::before { content: ""; position: absolute; left: -3px; right: -3px; bottom: 0; height: calc(15px * var(--k, 1)); border-radius: 50% 50% 46% 46% / 64% 64% 36% 36%;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .3) 0, rgba(255, 255, 255, 0) 42%, rgba(36, 18, 84, .3) 100%), #7b5bd8;
+        box-shadow: inset -2px 0 0 rgba(36, 18, 84, .2), inset 1px 0 0 rgba(255, 255, 255, .12); }
+    .cat-seg:nth-child(1) { --k: .6; } .cat-seg:nth-child(2) { --k: .72; } .cat-seg:nth-child(3) { --k: .84; } .cat-seg:nth-child(4) { --k: .94; }
+    .cat-seg:nth-child(9) { --k: .94; }
     .cat-leg { position: absolute; bottom: -3px; left: 3px; width: 2px; height: 4px; background: #4b2f93; border-radius: 1px; }
     .cat-leg.b { left: auto; right: 3px; }
     .cat-head { position: absolute; left: 0; bottom: 0; width: 20px; height: 17px; will-change: transform; }
