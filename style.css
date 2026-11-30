@@ -5059,3 +5059,47 @@ html {
     .pfs-haze { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(5, 3, 10, .75) 100%); }
 }
 
+/* Phone Projects desk: pinned polaroids on a dotted desk mat, yarn between pins, doodles. */
+.pj-deco { display: none; }
+@media (max-width: 768px) {
+    .pj-deco { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+        background:
+            radial-gradient(ellipse at 20% 20%, rgba(124, 92, 230, .22), transparent 55%),
+            radial-gradient(ellipse at 85% 80%, rgba(179, 157, 245, .16), transparent 50%),
+            radial-gradient(rgba(179, 157, 245, .22) 1.2px, transparent 1.6px) 0 0 / 22px 22px; }
+    .pj-string { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .pj-string path { fill: none; stroke: #e8556d; stroke-width: 2.4; stroke-linecap: round; filter: drop-shadow(0 3px 3px rgba(0,0,0,.5)); }
+    .pj-bit { position: absolute; display: block; transform: rotate(var(--br, 0deg)); opacity: .9; }
+    .pj-bit svg { width: 100%; height: auto; display: block; }
+    .pj-star { animation: pjTwinkle 2.6s ease-in-out infinite; }
+    .pj-star.s2 { animation-delay: .8s; } .pj-star.s3 { animation-delay: 1.5s; }
+    @keyframes pjTwinkle { 0%, 100% { opacity: .35; transform: rotate(var(--br)) scale(.8); } 50% { opacity: 1; transform: rotate(var(--br)) scale(1.15); } }
+    .proj-card { translate: var(--tx, 0px) var(--ty, 0px); transition: translate .25s ease-out; animation: pjSway 5.5s ease-in-out infinite; }
+    .card-nyay { animation-delay: -1.8s; } .card-bio { animation-delay: -3.4s; }
+    @keyframes pjSway { 0%, 100% { rotate: 0deg; } 50% { rotate: .9deg; } }
+    .pj-pin { position: absolute; top: -9px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; z-index: 5;
+        background: radial-gradient(circle at 35% 30%, #ff9aa9, #e8556d 55%, #9c2a40); box-shadow: 0 4px 5px rgba(0,0,0,.55); pointer-events: none; }
+    .proj-card.flipped .pj-pin { display: none; }
+}
+
+/* About story v7: the page's own background after the tear stays as is; scraps sit on top. */
+@media (max-width: 768px) {
+    .ap-stage { gap: 3.6vh; }
+    .ap-card { box-shadow: 0 12px 24px rgba(0, 0, 0, .55); }
+    .ap-l { margin-left: -1%; --rot: -4.5deg; }
+    .ap-r { margin-right: -1%; --rot: 4deg; }
+    .ap-card.ap-r:nth-of-type(4) { --rot: 5deg; }
+    .ap-p b { background: none; border: 2px solid #7c5ce6; border-radius: 50% / 55%; padding: 0 5px; margin: 0 1px; transform: rotate(-3deg); display: inline-block; line-height: 1.05; font-weight: 700; }
+    .ap-finale .ap-p b { border-color: #fff; }
+    .ap-h { position: relative; display: inline-block; }
+    .ap-h::after { content: ""; position: absolute; left: -2px; right: -6px; bottom: -3px; height: 6px; border-radius: 6px;
+        background: radial-gradient(circle at 6px 3px, #b39df5 2px, transparent 2.5px) 0 0 / 14px 6px repeat-x; opacity: .9; }
+    .ap-sticky .ap-h::after { background: radial-gradient(circle at 6px 3px, #fff 2px, transparent 2.5px) 0 0 / 14px 6px repeat-x; }
+    .ap-arrow { position: relative; display: block; height: 0; width: 100%; z-index: 3; opacity: 0; transition: opacity .5s ease var(--d, 0s); }
+    .hero.about-view .ap-arrow { opacity: 1; }
+    .ap-arrow svg { position: absolute; top: -26px; width: 52px; height: 38px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+    .ap-arrow-r svg { left: 56%; }
+    .ap-arrow-l svg { left: 34%; transform: scaleX(-1); }
+    .ap-card:nth-of-type(odd)::after { }
+}
+
