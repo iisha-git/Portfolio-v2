@@ -718,7 +718,7 @@ function updateScrollStages(scroll, suppressEntrance = false) {
     }
 
     // Stage 1: Hero tear (0 to 100vh)
-    setTearTarget((scroll - ZOOM.rest) / stage);
+    setTearTarget((scroll - ZOOM.rest) / (window.innerWidth <= 768 ? stage * .75 : stage));
 
     // Stage 2: About view (stamps reveal once tear is clearing and flight begins)
     if (scroll > stage * 0.75 && scroll < ZOOM.projectsStart) {
@@ -772,6 +772,29 @@ function updateScrollStages(scroll, suppressEntrance = false) {
             if (img) img.style.animationPlayState = "running";
             planeNode.removeAttribute("transform");
             planeNode.style.opacity = "1";
+            if (window.innerWidth <= 768 && scroll > stage * .75) {
+                // Phone: the plane would otherwise snap sideways as About switches on.
+                // Cross-fade the hero plane into the trail-start plane instead.
+                const mix = clamp01((scroll - stage * .75) / (stage * .05));
+                const sp0 = evalFlightSpline(0);
+                const pt0 = sp0.planePt;
+                const n0 = evalFlightPoint(.006);
+                const matrix0 = planePath.getScreenCTM();
+                const a0 = new DOMPoint(pt0.x,pt0.y).matrixTransform(matrix0);
+                const a1 = new DOMPoint(n0.x,n0.y).matrixTransform(matrix0);
+                const r0 = hero.getBoundingClientRect();
+                if (!phoneJourneyPlane) {
+                    phoneJourneyPlane = new Image();
+                    phoneJourneyPlane.src = "assets/paper-plane.svg";
+                    phoneJourneyPlane.className = "phone-journey-plane";
+                    phoneJourneyPlane.alt = "";
+                    phoneJourneyPlane.setAttribute("aria-hidden","true");
+                    hero.appendChild(phoneJourneyPlane);
+                }
+                const ang0 = Math.atan2(a1.y-a0.y,a1.x-a0.x)*180/Math.PI;
+                Object.assign(phoneJourneyPlane.style,{display:"block",opacity:String(mix),left:(a0.x-r0.left)+"px",top:(a0.y-r0.top)+"px",transform:`translate(-50%,-50%) rotate(${ang0+150.71}deg)`});
+                planeNode.style.opacity = String(1 - mix);
+            }
         } else {
             if (img) img.style.animationPlayState = "paused";
             // Reuse the live site's flight curve AND bank, without a new
@@ -1439,6 +1462,14 @@ async function openPhonePaperCinema(ball) {
     document.body.appendChild(sprite);
     ball.style.visibility = "hidden";
     hero.classList.add("phone-cinema-active");
+    // Same purple rock world the laptop version falls through, as a portrait camera descent.
+    const fallScene=document.createElement("div");
+    fallScene.className="phone-fall-scene";
+    fallScene.innerHTML='<div class="pfs-deep"></div><div class="pfs-rocks"></div><div class="pfs-haze"></div>';
+    document.body.appendChild(fallScene);
+    const sceneFade=fallScene.animate([{opacity:0},{opacity:1,offset:.22},{opacity:1}],{duration:1500,easing:"ease-out",fill:"forwards"});
+    fallScene.querySelector(".pfs-deep").animate([{transform:"translateY(4%) scale(1.05)"},{transform:"translateY(-6%) scale(1.05)"}],{duration:2000,easing:"cubic-bezier(.45,0,.3,1)",fill:"forwards"});
+    fallScene.querySelector(".pfs-rocks").animate([{transform:"translateY(0)"},{transform:"translateY(-72vh)"}],{duration:1700,easing:"cubic-bezier(.45,0,.3,1)",fill:"forwards"});
     const cx=(innerWidth-rect.width)/2, cy=innerHeight*.40-rect.height/2;
     const flight=sprite.animate([
         {transform:`translate(${rect.left}px,${rect.top}px) rotate(0deg)`},
@@ -1451,7 +1482,7 @@ async function openPhonePaperCinema(ball) {
         {transform:"translateY(-115vh)",opacity:0}
     ],{duration:1200,delay:250,easing:"cubic-bezier(.42,0,.2,1)",fill:"forwards"});
     await flight.finished.catch(()=>{});
-    if(run!==rockRollRun){sprite.remove();departure.cancel();return;}
+    if(run!==rockRollRun){sprite.remove();departure.cancel();fallScene.remove();return;}
     paperJourneyOpened=true;
     paperBallState="unfolding";
     const targetY=ZOOM.slideStart+ZOOM.slideSpan*.96;
@@ -1466,12 +1497,14 @@ async function openPhonePaperCinema(ball) {
     ],{duration:1100,easing:"cubic-bezier(.2,.65,.3,1)",fill:"forwards"});
     const ink=document.querySelector(".sheet-achieve");
     const oldInk=ink.style.visibility;
-    ink.style.visibility="hidden";
+    ink.style.opacity="0";
+    fallScene.animate([{opacity:1},{opacity:0}],{duration:900,delay:150,easing:"ease-in",fill:"forwards"});
     await new Promise(resolve=>{
         const start=performance.now();
         function frame(now){
             if(run!==rockRollRun){resolve();return;}
             const u=Math.min(1,(now-start)/1100);
+            ink.style.opacity=String(Math.max(0,Math.min(1,(u-.3)/.55)));
             applySlide(.012+.948*u);
             sprite.style.opacity=String(1-Math.min(1,u*7));
             if(u<1)requestAnimationFrame(frame);else resolve();
@@ -1479,7 +1512,9 @@ async function openPhonePaperCinema(ball) {
         requestAnimationFrame(frame);
     });
     sprite.remove();entry.cancel();departure.cancel();ball.style.visibility="";
+    fallScene.remove();
     hero.classList.remove("phone-cinema-active");
+    ink.style.opacity="";
     ink.style.visibility=oldInk;
     if(run!==rockRollRun)return;
     targetSlide=displaySlide=.96;
