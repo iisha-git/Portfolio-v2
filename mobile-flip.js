@@ -89,7 +89,7 @@
         var story = {
             1: ['The sketchbook years', 'Design was the plan. A design background, and a NIFT rank to back it: AIR 1342.'],
             2: ['First lines of code', "Designing wasn't enough anymore. I needed to build what I was designing."],
-            3: ['Where design met code', "I don't ship a screen until it feels right, and I build it myself."],
+            3: ['Where design met code', 'Layout, logic, and the details only a few people notice.'],
             4: ['Things people actually use', 'Farmers, legal teams, people choosing crop products. I like seeing things work for them.'],
             5: ["What's next on the pinboard", 'Deeper into AI, DevOps and open source, and a paid internship where I can keep building.']
         };
