@@ -66,11 +66,11 @@
         hint.innerHTML = '<span>tap the paper!</span><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M4 4 C 24 2, 44 12, 52 32" fill="none" stroke="#b39df5" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 5"/><path d="M42 28 L53 35 L56 22" fill="none" stroke="#b39df5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         document.body.appendChild(hint);
         var used = false;
+        var hero = document.querySelector('.hero');
+        var view = document.querySelector('.projects-view');
         ball.addEventListener('click', function () { used = true; });
         (function loop() {
-            var view = document.querySelector('.projects-view.projects-active');
-            var hero = document.querySelector('.hero');
-            var on = !used && !document.querySelector('.proj-card.flipped') && view && ball.classList.contains('perched') && hero && !hero.classList.contains('sheet-open') && !hero.classList.contains('phone-cinema-active');
+            var on = !used && view && !view.querySelector('.proj-card.flipped') && view.classList.contains('projects-active') && ball.classList.contains('perched') && hero && !hero.classList.contains('sheet-open') && !hero.classList.contains('phone-cinema-active');
             if (on) {
                 var r = ball.getBoundingClientRect();
                 if (r.width > 0 && r.top > 0 && r.top < window.innerHeight - 40) {
@@ -89,7 +89,7 @@
         var story = {
             1: ['The sketchbook years', 'Design was the plan. A design background, and a NIFT rank to back it: AIR 1342.'],
             2: ['First lines of code', "Designing wasn't enough anymore. I needed to build what I was designing."],
-            3: ['Where design met code', 'Layout, logic, and the details only a few people notice.'],
+            3: ['Where design met code', "I don't ship a screen until it feels right, and I build it myself."],
             4: ['Things people actually use', 'Farmers, legal teams, people choosing crop products. I like seeing things work for them.'],
             5: ["What's next on the pinboard", 'Deeper into AI, DevOps and open source, and a paid internship where I can keep building.']
         };
@@ -352,9 +352,9 @@
         var last = performance.now();
         function frame(now) {
             requestAnimationFrame(frame);
-            var dt = Math.min(.05, (now - last) / 1000) * 2; last = now;
             var on = hero.classList.contains('about-view');
-            if (!on) { if (mode !== 'wait' || body.style.opacity !== '0') reset(); }
+            if (!on) { if (mode !== 'wait' || body.style.opacity !== '0') reset(); last = now; return; }
+            var dt = Math.min(.05, (now - last) / 1000) * 2; last = now;
             SH = stage.offsetHeight;
             if (mode === 'walk') syncLane(ci);
             updRamps();
@@ -427,7 +427,11 @@
             c.appendChild(pin); pins.push(pin);
         });
         function pt(i) { var c = cards[i]; return [c.offsetLeft + c.offsetWidth / 2, c.offsetTop + 2]; }
+        // the yarn only shows on the Projects screen, so skip the layout reads and rewrites while it is off-screen
+        var view = document.querySelector('.projects-view');
         function draw() {
+            requestAnimationFrame(draw);
+            if (!view || !view.classList.contains('projects-active')) return;
             var s = { width: deco.offsetWidth, height: deco.offsetHeight };
             if (s.width && pins.length > 2) {
                 svg.setAttribute('viewBox', '0 0 ' + s.width + ' ' + s.height);
@@ -435,11 +439,9 @@
                 function bow(m, n, cx) { return 'M' + m[0] + ' ' + m[1] + ' C' + cx + ' ' + (m[1] + 40) + ' ' + cx + ' ' + (n[1] - 40) + ' ' + n[0] + ' ' + n[1]; }
                 p1.setAttribute('d', bow(a, b, s.width * 1.02)); p2.setAttribute('d', bow(b, c, -s.width * .04));
             }
-            requestAnimationFrame(draw);
         }
         requestAnimationFrame(draw);
         // tilt the polaroids a little with the finger / pointer, like they are hanging on pins
-        var view = document.querySelector('.projects-view');
         function tilt(x, y) {
             var nx = (x / window.innerWidth - .5), ny = (y / window.innerHeight - .5);
             cards.forEach(function (c, i) { c.style.setProperty('--tx', (nx * (i % 2 ? -10 : 10)).toFixed(1) + 'px'); c.style.setProperty('--ty', (ny * 6).toFixed(1) + 'px'); });
