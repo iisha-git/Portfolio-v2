@@ -350,9 +350,12 @@
             cards.forEach(function (c) { c.classList.remove('sc-live'); });
         }
         var last = performance.now();
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         function frame(now) {
             requestAnimationFrame(frame);
             var on = hero.classList.contains('about-view');
+            // reduced motion: park the caterpillar on the first card and skip the physics
+            if (still) { if (on && mode === 'wait') begin(); last = now; return; }
             if (!on) { if (mode !== 'wait' || body.style.opacity !== '0') reset(); last = now; return; }
             var dt = Math.min(.05, (now - last) / 1000) * 2; last = now;
             SH = stage.offsetHeight;
