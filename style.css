@@ -5132,3 +5132,18 @@ html {
     @keyframes catWig { from { transform: scaleY(.6) rotate(-14deg); } to { transform: scaleY(1.6) rotate(14deg); } }
     .cat-head svg { width: 100%; height: 100%; display: block; overflow: visible; }
 }
+
+/* Phone, reduced motion: mobile-flip.js parks the story caterpillar; here the
+   decorative loops and long eases go still so nothing keeps moving. */
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .interactive-paper-ball.perched,
+    #interactivePaperBall.is-bouncing { animation: none !important; }
+    .projects-view.projects-active .desk-plane { animation: none; }
+    .cat-lane.cat-wig .cat-leg { animation: none; }
+    .proj-card { animation: none; transition: none; }
+    .proj-card .proj-frame,
+    .proj-card .proj-back { transition: none; }
+    .ap-card,
+    .hero.about-view .ap-card.sc-live { transition: none; }
+    .ball-hint { transition: none; }
+}
