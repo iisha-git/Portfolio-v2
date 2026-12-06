@@ -70,7 +70,9 @@
         var view = document.querySelector('.projects-view');
         ball.addEventListener('click', function () { used = true; });
         (function loop() {
-            var on = !used && view && !view.querySelector('.proj-card.flipped') && view.classList.contains('projects-active') && ball.classList.contains('perched') && hero && !hero.classList.contains('sheet-open') && !hero.classList.contains('phone-cinema-active');
+            // once the ball is tapped the hint never comes back, so the loop stops too
+            if (used) { hint.classList.remove('show'); return; }
+            var on = view && !view.querySelector('.proj-card.flipped') && view.classList.contains('projects-active') && ball.classList.contains('perched') && hero && !hero.classList.contains('sheet-open') && !hero.classList.contains('phone-cinema-active');
             if (on) {
                 var r = ball.getBoundingClientRect();
                 if (r.width > 0 && r.top > 0 && r.top < window.innerHeight - 40) {
@@ -432,9 +434,22 @@
         function pt(i) { var c = cards[i]; return [c.offsetLeft + c.offsetWidth / 2, c.offsetTop + 2]; }
         // the yarn only shows on the Projects screen, so skip the layout reads and rewrites while it is off-screen
         var view = document.querySelector('.projects-view');
+        // the pins only move when the layout does, so redraw when the geometry changes instead of every frame
+        var dirty = true;
+        function mark() { dirty = true; }
+        if (window.ResizeObserver) {
+            var ro = new ResizeObserver(mark);
+            ro.observe(stage);
+            cards.forEach(function (c) { ro.observe(c); });
+        } else {
+            window.addEventListener('resize', mark, { passive: true });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(mark);
+        }
         function draw() {
             requestAnimationFrame(draw);
-            if (!view || !view.classList.contains('projects-active')) return;
+            if (!view || !view.classList.contains('projects-active')) { dirty = true; return; }
+            if (!dirty) return;
+            dirty = false;
             var s = { width: deco.offsetWidth, height: deco.offsetHeight };
             if (s.width && pins.length > 2) {
                 svg.setAttribute('viewBox', '0 0 ' + s.width + ' ' + s.height);
