@@ -93,8 +93,15 @@ window.checkStampRecompute = function() {
 // Position stamps immediately and on every layout/font lifecycle event
 placeStamps();
 window.addEventListener("load", placeStamps);
+// Coalesce a resize storm into one placement per frame instead of a
+// forced layout on every resize event
+let resizeRaf = 0;
 window.addEventListener("resize", () => {
-    placeStamps();
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        placeStamps();
+    });
 });
 if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(placeStamps);
