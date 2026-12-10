@@ -31,22 +31,24 @@ if (rail && dot) {
     }
 
     let railTriggered = false;
-    let lastMove = Date.now();
+    let idleTimer = 0;
+
+    // One timer per movement instead of a timer that ticks every second for the
+    // life of the page, so an idle tab stops waking up.
+    function armIdleReset() {
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => { railTriggered = false; }, 8000);
+    }
 
     setTimeout(() => {
         document.addEventListener("mousemove", () => {
-            lastMove = Date.now();
-            if (railTriggered) return;
-            railTriggered = true;
-            playRailAnimation();
+            if (!railTriggered) {
+                railTriggered = true;
+                playRailAnimation();
+            }
+            armIdleReset();
         });
     }, 2000);
-
-    setInterval(() => {
-        if (Date.now() - lastMove > 8000) {
-            railTriggered = false;
-        }
-    }, 1000);
 
     dot.addEventListener("mouseenter", () => {
         rail.classList.remove("animate");
