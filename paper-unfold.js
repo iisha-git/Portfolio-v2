@@ -2,7 +2,7 @@
 // paper-unfold.js
 // 3D Physical Paper Ball Uncrumpling Simulation (Three.js)
 //
-// A single sheet of torn kraft paper (assets/paper-slide.png)
+// A single sheet of torn kraft paper (assets/paper-slide.webp)
 // starts as an irregular, creased paper ball located near the TOP
 // of the screen.
 //
@@ -39,12 +39,12 @@
     const printedReveal={value:0};
 
     // Dimensions calibrated to the sheet texture aspect ratios.
-    // Desktop uses her ORIGINAL torn paper (assets/paper-slide.png, 1024 x 470):
+    // Desktop uses her ORIGINAL torn paper (assets/paper-slide.webp, 1024 x 470):
     // the wide full-bleed banner sheet from the first design.
     const PORTRAIT = window.matchMedia("(max-width: 768px)").matches;
     const PLANE_W = PORTRAIT ? 5.3 : 10.5;
     const PLANE_H = PORTRAIT ? 5.3 * (816 / 470) : 10.5 / (1024 / 470); // ~9.2 : ~4.82
-    const TEXTURE_URL = "assets/paper-slide.png";
+    const TEXTURE_URL = "assets/paper-slide.webp";
     // Desktop: tiny downward nudge so the fixed top nav clears the banner's top edge.
     const SHEET_Y = PORTRAIT ? 0 : -0.1;
     const COLS = 18;
@@ -210,7 +210,7 @@
         originalPaperMaterial=material;
         // One printed, torn, textured sheet for every fold and the resting page.
         // No ball bitmap, blank-paper crossfade, rounded mask, or late ink reveal.
-        const printedTexture=loader.load("assets/achievements/printed-sheet.png",()=>{
+        const printedTexture=loader.load("assets/achievements/printed-sheet.webp",()=>{
             if(isInitialized)renderAt(lastProgress);
         });
         if(THREE.sRGBEncoding)printedTexture.encoding=THREE.sRGBEncoding;

@@ -5,15 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/caveat-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/oswald-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/imgb.webp" as="image" fetchpriority="high">
+    <style>
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/oswald-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/oswald-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/oswald-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/anton-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/caveat-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/caveat-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+    </style>
 
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <link rel="stylesheet" href="style.css?v=203">
+    <link rel="stylesheet" href="style.min.css?v=204">
 </head>
 
 <body>
@@ -29,13 +34,13 @@
 
             <!-- Top Left Corner Paper Scrap (Handmade scrapbook collage element) -->
             <div class="corner-paper-scrap" aria-hidden="true">
-                <img src="assets/corner-paper-purple-grid.png?v=11" alt="" class="corner-paper-img">
+                <img src="assets/corner-paper-purple-grid.webp?v=11" alt="" class="corner-paper-img">
             </div>
 
             <nav class="navbar">
 
                 <div class="logo">
-                    <img src="assets/firstname.png" alt="">
+                    <img src="assets/firstname.webp" alt="">
                 </div>
 
 
@@ -163,7 +168,7 @@
                         </h2>
 
                         <div class="design-word-wrap">
-                            <img src="assets/design.png" alt="DESIGN" class="design-word">
+                            <img src="assets/design.webp" alt="DESIGN" class="design-word">
                         </div>
                         <h2 class="small-line second-line">
                             CHOSE TO
@@ -331,10 +336,10 @@
 
                     <!-- Torn Purple Paper Cutout Backing (Physical collage layer beneath portrait) -->
                     <div class="paper-cutout-backing" aria-hidden="true">
-                        <img src="assets/purple-paper-cutout.png" alt="" class="paper-cutout-img">
+                        <img src="assets/purple-paper-cutout.webp" alt="" class="paper-cutout-img">
                     </div>
 
-                    <img src="assets/imgb.png" alt="Isha Singh" class="hero-portrait">
+                    <img fetchpriority="high" decoding="async" src="assets/imgb.webp" alt="Isha Singh" class="hero-portrait">
 
                     <!-- Washi tape pinning right edge of portrait (matching mockup) -->
                     <div class="washi-tape washi-tape-right" aria-hidden="true"></div>
@@ -389,13 +394,13 @@
                     <div class="cam3d">
                     <!-- Receding environment only. Devices and their continuous supporting staircase remain at z=0. -->
                     <div class="depth-environment" aria-hidden="true">
-                        <div class="depth-plane depth-far"><img src="assets/depth-far.png" alt=""></div>
-                        <div class="depth-plane depth-middle"><img src="assets/depth-middle.png" alt=""></div>
-                        <div class="depth-plane depth-near"><img src="assets/depth-near.png" alt=""></div>
+                        <div class="depth-plane depth-far"><img loading="lazy" decoding="async" src="assets/depth-far.webp" alt=""></div>
+                        <div class="depth-plane depth-middle"><img loading="lazy" decoding="async" src="assets/depth-middle.webp" alt=""></div>
+                        <div class="depth-plane depth-near"><img loading="lazy" decoding="async" src="assets/depth-near.webp" alt=""></div>
                         <div class="depth-haze"></div>
                     </div>
                     <!-- One continuous staircase, preserving the supplied overlaps and shadows. -->
-                    <div class="zl z-stack"><img class="rock-stack" src="assets/rock-stack-lit.png" alt="" aria-hidden="true"></div>
+                    <div class="zl z-stack"><img loading="lazy" decoding="async" class="rock-stack" src="assets/rock-stack-lit.webp" alt="" aria-hidden="true"></div>
                     <div class="zl z-krishi">
                     <!-- Tape Badge 1: KrishiSense -->
                     <div class="project-tape tape-krishi">
@@ -415,7 +420,7 @@
                                     <span class="camera-led"></span>
                                 </div>
                                 <div class="laptop-screen">
-                                    <img src="assets/dashboard-krishi.jpg" alt="KrishiSense Dashboard"
+                                    <img loading="lazy" decoding="async" src="assets/dashboard-krishi.webp" alt="KrishiSense Dashboard"
                                         class="laptop-screen-img">
                                 </div>
                                 <div class="lid-chin"></div>
@@ -446,7 +451,7 @@
                             <!-- Paper Ball resting directly on top border of NyayVivek laptop screen -->
                             <div class="interactive-paper-ball perched" id="interactivePaperBallDesk"
                                 title="Click to uncrumple!">
-                                <img src="assets/paper-ball.png" alt="Paper Ball" class="ball-sprite">
+                                <img loading="lazy" decoding="async" src="assets/paper-ball.webp" alt="Paper Ball" class="ball-sprite">
                                 <div class="ball-ground-shadow"></div>
                             </div>
 
@@ -456,7 +461,7 @@
                                     <span class="camera-led"></span>
                                 </div>
                                 <div class="laptop-screen">
-                                    <img src="assets/dashboard-nyay.jpg" alt="NyayVivek Dashboard"
+                                    <img loading="lazy" decoding="async" src="assets/dashboard-nyay.webp" alt="NyayVivek Dashboard"
                                         class="laptop-screen-img">
                                 </div>
                                 <div class="lid-chin"></div>
@@ -498,7 +503,7 @@
                                     <span class="camera-led"></span>
                                 </div>
                                 <div class="laptop-screen">
-                                    <img src="assets/dashboard-bio.jpg" alt="bioOasis Dashboard"
+                                    <img loading="lazy" decoding="async" src="assets/dashboard-bio.webp" alt="bioOasis Dashboard"
                                         class="laptop-screen-img">
                                 </div>
                                 <div class="lid-chin"></div>
@@ -533,21 +538,21 @@
 
                     <article class="proj-card card-krishi" data-proj="krishi">
                         <div class="proj-frame">
-                            <img src="assets/dashboard-krishi.jpg" alt="KrishiSense dashboard">
+                            <img loading="lazy" decoding="async" src="assets/dashboard-krishi.webp" alt="KrishiSense dashboard">
                             <h3 class="proj-name">KrishiSense</h3>
                             <p class="proj-line">farm-level yield estimation &amp; insurance settlement for PMFBY.</p>
                         </div>
                     </article>
                     <article class="proj-card card-nyay" data-proj="nyay">
                         <div class="proj-frame">
-                            <img src="assets/dashboard-nyay.jpg" alt="NyayVivek dashboard">
+                            <img loading="lazy" decoding="async" src="assets/dashboard-nyay.webp" alt="NyayVivek dashboard">
                             <h3 class="proj-name">NyayVivek</h3>
                             <p class="proj-line">case-file research &amp; similar-case discovery.</p>
                         </div>
                     </article>
                     <article class="proj-card card-bio" data-proj="bio">
                         <div class="proj-frame">
-                            <img src="assets/dashboard-bio.jpg" alt="bioOasis dashboard">
+                            <img loading="lazy" decoding="async" src="assets/dashboard-bio.webp" alt="bioOasis dashboard">
                             <h3 class="proj-name">bioOasis</h3>
                             <p class="proj-line">checking crop-product mixes with label-based evidence.</p>
                         </div>
@@ -555,11 +560,11 @@
 
                     <div class="interactive-paper-ball perched" id="interactivePaperBall"
                         title="Click to uncrumple!">
-                        <img src="assets/paper-ball.png" alt="Paper Ball" class="ball-sprite">
+                        <img loading="lazy" decoding="async" src="assets/paper-ball.webp" alt="Paper Ball" class="ball-sprite">
                         <div class="ball-ground-shadow"></div>
                     </div>
 
-                    <div class="zl z-krishi"><img src="assets/paper-plane.svg" class="desk-plane" id="deskPlane" alt=""
+                    <div class="zl z-krishi"><img loading="lazy" decoding="async" src="assets/paper-plane.svg" class="desk-plane" id="deskPlane" alt=""
                         aria-hidden="true"></div>
                     </div><!-- /cam3d -->
                 </div>
@@ -577,7 +582,7 @@
                     <div class="clip-paper">
                         <div class="clip-masthead">the daily deploy &middot; student edition</div>
                         <h4 class="clip-headline">SIH 2025 GRAND FINALE: WINNERS!</h4>
-                        <div class="clip-photo"><img src="assets/achievements/sih-2025.jpg" alt="Team Graviton with the SIH 2025 Grand Finale winner certificates" loading="lazy"></div>
+                        <div class="clip-photo"><img decoding="async" src="assets/achievements/sih-2025.webp" alt="Team Graviton with the SIH 2025 Grand Finale winner certificates" loading="lazy"></div>
                         <p class="clip-col">Team takes the top spot at the Smart India Hackathon 2025 Grand Finale.</p>
                     </div>
                     <span class="stamp-win">WINNERS</span>
@@ -586,7 +591,7 @@
                 <article class="win-ribbon">
                     <span class="frame-note note-ai">so close. still a win.</span>
                     <div class="ribbon-frame">
-                        <div class="ribbon-photo"><img src="assets/achievements/ai-competition.jpg" alt="ViabilAg receiving the 2nd Rank certificate at the college AI Project Competition" loading="lazy"></div>
+                        <div class="ribbon-photo"><img decoding="async" src="assets/achievements/ai-competition.webp" alt="ViabilAg receiving the 2nd Rank certificate at the college AI Project Competition" loading="lazy"></div>
                         <div class="ribbon-award">
                             <span class="ribbon-tail tail-l"></span>
                             <span class="ribbon-tail tail-r"></span>
@@ -607,7 +612,7 @@
                     </div>
                 </article>
 
-                <div class="ticket-photo"><img src="assets/achievements/zonals.jpg" alt="bioOasis and ViabilAg teams at the Eureka 2026 zonals, Groww Innovation Space" loading="lazy"><span class="frame-note note-eureka">bioOasis goes to zonals</span></div>
+                <div class="ticket-photo"><img decoding="async" src="assets/achievements/zonals.webp" alt="bioOasis and ViabilAg teams at the Eureka 2026 zonals, Groww Innovation Space" loading="lazy"><span class="frame-note note-eureka">bioOasis goes to zonals</span></div>
 
                 <div class="sheet-doodle"><svg viewBox="0 0 300 120" fill="none" aria-hidden="true"><path d="M8 100 C 60 116, 118 44, 172 68 C 210 84, 240 62, 256 34" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round" opacity=".8"/><path d="M284 20 L248 33 L263 39 L268 53 Z" fill="#fdfaf3" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/><path d="M263 39 L284 20" stroke="#2b2118" stroke-width="1.2" opacity=".6"/></svg></div>
             </div>
@@ -619,15 +624,15 @@
                 <span class="rail-title">GET IN TOUCH</span>
 
                 <a href="https://github.com/iisha-git" target="_blank">
-                    <i class="fab fa-github"></i>
+                    <svg class="rail-icon" viewBox="0 0 496 512" aria-hidden="true" focusable="false" fill="currentColor"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
                 </a>
 
                 <a href="https://www.linkedin.com/in/isha-singh-ba644a322/">
-                    <i class="fab fa-linkedin-in"></i>
+                    <svg class="rail-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false" fill="currentColor"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
                 </a>
 
                 <a href="mailto:ishas0701@gmail.com">
-                    <i class="far fa-envelope"></i>
+                    <svg class="rail-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false" fill="currentColor"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></svg>
                 </a>
 
                 <div class="rail-dot"></div>
@@ -658,13 +663,13 @@
         </defs>
     </svg>
 
-    <script src="three.min.js"></script>
-    <script src="paper-unfold.js?v=86"></script>
-    <script src="app.js?v=79"></script>
-    <script src="rail.js?v=77"></script>
-    <script src="path-stamps.js?v=80"></script>
-    <script src="hero-transition.js?v=130"></script>
-    <script src="mobile-flip.js?v=1"></script>
+    <script defer src="three.min.js"></script>
+    <script defer src="paper-unfold.js?v=86"></script>
+    <script defer src="app.js?v=79"></script>
+    <script defer src="rail.js?v=77"></script>
+    <script defer src="path-stamps.js?v=80"></script>
+    <script defer src="hero-transition.js?v=130"></script>
+    <script defer src="mobile-flip.js?v=1"></script>
 
 </body>
 

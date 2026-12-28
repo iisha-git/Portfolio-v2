@@ -4330,7 +4330,7 @@ html {
   .depth-near img { width:86%; left:40%; top:51%; transform:rotate(12deg); }
   .depth-haze { position:absolute; inset:-30%; transform:translateZ(-350px) scale(1.292); background:radial-gradient(ellipse at 73% 16%,#9b87b91c,transparent 46%),linear-gradient(90deg,#0b0b0b 11%,transparent 49%); pointer-events:none; }
   .z-stack { filter:drop-shadow(0 15px 12px #000d) drop-shadow(-1px -1px 0 #bba0ed30); }
-  .z-stack::after { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 48% 26%,transparent 25%,#0301084a 100%); mask-image:url('assets/rock-stack.png'); mask-size:100% 100%; }
+  .z-stack::after { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 48% 26%,transparent 25%,#0301084a 100%); mask-image:url('assets/rock-stack.webp'); mask-size:100% 100%; }
   .projects-view::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:2; background:radial-gradient(ellipse at 62% 47%,transparent 48%,#03020545 100%); }
   .projects-sidebar,.camera-connectors { z-index:30; }
   .projects-view.projects-active .laptop-wrapper .laptop-contact-shadow { height:17px; opacity:1; filter:blur(2.7px); background:radial-gradient(ellipse,#000 10%,#000d 38%,transparent 73%); }
@@ -5062,8 +5062,8 @@ html {
 .phone-fall-scene { display: none; }
 @media (max-width: 768px) {
     .phone-fall-scene { display: block; position: fixed; inset: 0; z-index: 998; overflow: hidden; background: #07040d; pointer-events: none; opacity: 0; }
-    .pfs-deep { position: absolute; inset: -6% 0; background: url("assets/rock-depth-continuation.png") center / cover no-repeat; opacity: .95; }
-    .pfs-rocks { position: absolute; left: -20%; top: -2%; width: 150%; aspect-ratio: 1600 / 898; background: url("assets/rock-stack-lit.png") center / contain no-repeat; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .6)); }
+    .pfs-deep { position: absolute; inset: -6% 0; background: url("assets/rock-depth-continuation.webp") center / cover no-repeat; opacity: .95; }
+    .pfs-rocks { position: absolute; left: -20%; top: -2%; width: 150%; aspect-ratio: 1600 / 898; background: url("assets/rock-stack-lit.webp") center / contain no-repeat; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .6)); }
     .pfs-haze { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(5, 3, 10, .75) 100%); }
 }
 
@@ -5147,3 +5147,5 @@ html {
     .hero.about-view .ap-card.sc-live { transition: none; }
     .ball-hint { transition: none; }
 }
+
+.rail-icon{width:1em;height:1em;display:block;}

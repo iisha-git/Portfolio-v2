@@ -360,7 +360,7 @@
             if (still) { if (on && mode === 'wait') begin(); last = now; return; }
             if (!on) { if (mode !== 'wait' || body.style.opacity !== '0') reset(); last = now; return; }
             var dt = Math.min(.05, (now - last) / 1000) * 2; last = now;
-            SH = stage.offsetHeight;
+            if (!SH) SH = stage.offsetHeight; // layout read once per stage, not every frame
             if (mode === 'walk') syncLane(ci);
             updRamps();
             if (mode === 'wait') { if (on) { waitT += dt; if (waitT > 1.4) begin(); } }
@@ -386,6 +386,8 @@
             }
         }
         body.style.opacity = '0'; lanes[0].appendChild(body);
+        // re-measure the stage only when the viewport changes
+        window.addEventListener('resize', function () { SH = 0; }, { passive: true });
         requestAnimationFrame(frame);
     }
     function projectsDesk() {

@@ -12,6 +12,7 @@ const dashedPath = document.getElementById("mainDashedPath") || document.querySe
 const flightTrailPath = document.getElementById("flightTrailPath");
 const journeyStamps = document.querySelectorAll(".journey-stamp");
 const routeMaskPath = document.getElementById("routeMaskPath");
+let ROUTE_LENGTH = 0;
 const heroPaperSurface = document.querySelector(".hero-paper-surface");
 const cornerScrap = document.querySelector(".corner-paper-scrap");
 const planePath = document.querySelector(".plane-path");
@@ -757,7 +758,8 @@ function updateScrollStages(scroll, suppressEntrance = false) {
     if (dashedPath && dashedPath.getAttribute("d") !== BASE_ROUTE_D) {
         dashedPath.setAttribute("d", BASE_ROUTE_D);
     }
-    const routeLength = routeMaskPath.getTotalLength();
+    // getTotalLength() is expensive (SVG geometry); the mask path never changes shape, so measure once.
+    const routeLength = ROUTE_LENGTH || (ROUTE_LENGTH = routeMaskPath.getTotalLength());
     const clearProgress = clamp01((scroll - pathStart) / (pathEnd - pathStart));
     // Latest direction: the plane leads the departure from the upper end.
     // Its dotted tail follows; the ground route clears from the bottom.
@@ -1018,7 +1020,7 @@ async function returnToProjects() {
     cinematicSlideLock = true;
     const size=40, startX=innerWidth*.34, startY=innerHeight*.34;
     const sprite=document.createElement("img");
-    sprite.src="assets/paper-ball.png";sprite.alt="";
+    sprite.src="assets/paper-ball.webp";sprite.alt="";
     Object.assign(sprite.style,{position:"fixed",left:"0",top:"0",width:size+"px",height:size+"px",zIndex:"1000",pointerEvents:"none",opacity:"0",transform:`translate(${startX}px,${startY}px)`,filter:"drop-shadow(0 5px 4px #0008)"});
     document.body.appendChild(sprite);
     if(window.preparePaperBallHandoff)window.preparePaperBallHandoff(sprite);
@@ -1146,7 +1148,7 @@ async function rollPaperAcrossRocks(ball) {
     if (window.initPaperUnfold) window.initPaperUnfold();
     // Decode the deeper environment before the ball moves, never at the edge.
     const preparedDepth=new Image();
-    preparedDepth.src="assets/rock-depth-continuation.png";
+    preparedDepth.src="assets/rock-depth-continuation.webp";
     await preparedDepth.decode().catch(()=>{});
     // Open the view so the real supporting steps stay visible during the fall.
     await new Promise(resolve => window.dispatchEvent(new CustomEvent("project-camera-overview", {detail:{onSettled:resolve}})));
@@ -1289,7 +1291,7 @@ async function rollPaperAcrossRocks(ball) {
     // The contact shadow stays on the rock; airborne splash strokes are unclipped.
     const groundEffects=document.createElement("div");contactEffects.appendChild(groundEffects);
     Object.assign(groundEffects.style,{position:"absolute",inset:"0"});
-    Object.assign(groundEffects.style,{maskImage:'url("assets/rock-contact-mask.png")',maskRepeat:"no-repeat",maskMode:"alpha"});
+    Object.assign(groundEffects.style,{maskImage:'url("assets/rock-contact-mask.webp")',maskRepeat:"no-repeat",maskMode:"alpha"});
     groundEffects.animate(frames.map(p=>{
         const point=projected(rock.left,rock.top,p.t);
         return {offset:p.t/t,maskPosition:`${point.x}px ${point.y}px`,maskSize:`${rock.width*point.z}px ${rock.height*point.z}px`};
